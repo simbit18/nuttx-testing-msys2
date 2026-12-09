@@ -127,7 +127,7 @@ jobs:
           version: ${{ env.QT_VERSION }}
           host: 'windows'
           target: 'desktop'
-          arch: 'win64_mingw'
+          arch: 'win64_llvm_mingw'
           dir: "${{ github.workspace }}/qt/"
           modules: 'qt3d qtimageformats qtmultimedia qtserialport qtwebsockets'
 
