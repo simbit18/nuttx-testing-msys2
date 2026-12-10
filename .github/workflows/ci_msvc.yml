@@ -26,6 +26,7 @@ permissions:
 jobs:
   build_MSVC:
     runs-on: windows-2022
+    timeout-minutes: 30
     env:
         namejob: MSVC
     strategy:

@@ -27,6 +27,7 @@ jobs:
   build_Alpine:
     # Containers must run in Linux based operating systems
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     env:
         namejob: Alpine
     # Docker Hub image that `container-job` executes in

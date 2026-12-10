@@ -26,6 +26,7 @@ permissions:
 jobs:
   build_MSYS2:
     runs-on: windows-latest
+    timeout-minutes: 60
     env:
         namejob: MSYS2
     strategy:
