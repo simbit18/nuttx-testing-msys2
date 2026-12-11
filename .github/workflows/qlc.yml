@@ -91,7 +91,7 @@ jobs:
           echo "NPROC=$(nproc)" >> $GITHUB_ENV
           echo "TASK=$(echo '${{matrix.task}}' | cut -d '-' -f 2)" >> $GITHUB_ENV
           echo "QT=${QT:-$(echo '${{matrix.task}}' | cut -d '-' -f 2)}" >> $GITHUB_ENV
-          echo "QTDIR=/d/a/qlcplus/qlcplus/qt/Qt/${{ env.QT_VERSION }}/llvm-mingw_64" >> $GITHUB_ENV
+          echo "QTDIR=/d/a/nuttx-testing-msys2/nuttx-testing-msys2/qt/Qt/${{ env.QT_VERSION }}/llvm-mingw_64" >> $GITHUB_ENV
           echo "BUILD_DATE=`date -u '+%Y%m%d'`" >> $GITHUB_ENV
           echo "GIT_REV=`git rev-parse --short HEAD`" >> $GITHUB_ENV
 
@@ -270,7 +270,7 @@ jobs:
           cd /c/qlcplus
           echo 'Creating package...'
           makensis -X'SetCompressor /FINAL lzma' ${{env.NSIS_SCRIPT}}
-          mv /c/qlcplus/${{env.OUTFILE}} /d/a/qlcplus/qlcplus/${{matrix.task}}-${{env.OUTFILE}}
+          mv /c/qlcplus/${{env.OUTFILE}} /d/a/nuttx-testing-msys2/nuttx-testing-msys2/${{matrix.task}}-${{env.OUTFILE}}
 
       - name: Store executable artifact
         uses: actions/upload-artifact@v7
