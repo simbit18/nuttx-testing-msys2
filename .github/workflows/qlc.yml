@@ -208,7 +208,7 @@ jobs:
         if: ${{ matrix.task == 'build-v4' }}
         run: |
           cd sources/qlc
-          ls
+          ls -l
           cmake -S . -B build -DCMAKE_PREFIX_PATH="${{ env.QTDIR }}/lib/cmake" -DCMAKE_C_COMPILER_LAUNCHER=ccache -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
 
       - name: Configure v5 build for Windows
@@ -216,7 +216,7 @@ jobs:
         if: ${{ matrix.task == 'build-v5' }}
         run: |
           cd sources/qlc
-          ls
+          ls -l
           cmake -S . -B build -DCMAKE_PREFIX_PATH="${{ env.QTDIR }}/lib/cmake" -DCMAKE_C_COMPILER_LAUNCHER=ccache -DCMAKE_CXX_COMPILER_LAUNCHER=ccache -Dqmlui=ON
 
       - name: Build for Windows
@@ -260,13 +260,15 @@ jobs:
           ./translate.sh release qmlui
           cp *.qm /c/qlcplus
           cd /c/qlcplus
-          ls
+          ls -l
           ls /c/qlcplus
           ${{ env.QTDIR }}/bin/windeployqt --no-compiler-runtime --qmldir $SRC_DIR/qmlui/qml qlcplus5.exe qlcplusengine.dll plugins/dmxusb.dll
 
       - name: Build installation package
         shell: msys2 {0}
         run: |
+          cd sources/qlc
+          ls -l
           cd /c/qlcplus
           echo 'Creating package...'
           makensis -X'SetCompressor /FINAL lzma' ${{env.NSIS_SCRIPT}}
