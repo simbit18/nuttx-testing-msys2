@@ -99,14 +99,16 @@ jobs:
         shell: bash
         if: ${{ matrix.task == 'build-v4' }}
         run: |
-          echo "OUTFILE=`grep 'OutFile' platforms/windows/qlcplus4Qt6.nsi | cut -d'"' -f 2`" >> $GITHUB_ENV
+          # echo "OUTFILE=`grep 'OutFile' platforms/windows/qlcplus4Qt6.nsi | cut -d'"' -f 2`" >> $GITHUB_ENV
+          echo "OUTFILE=QLC+_4.14.5.exe" >> $GITHUB_ENV
           echo "NSIS_SCRIPT=qlcplus4Qt6.nsi" >> $GITHUB_ENV
 
       - name: Set v5 ENV variables
         shell: bash
         if: ${{ matrix.task == 'build-v5' }}
         run: |
-          echo "OUTFILE=`grep 'OutFile' platforms/windows/qlcplus5Qt6.nsi | cut -d'"' -f 2`" >> $GITHUB_ENV
+          # echo "OUTFILE=`grep 'OutFile' platforms/windows/qlcplus5Qt6.nsi | cut -d'"' -f 2`" >> $GITHUB_ENV
+          echo "OUTFILE=QLC+_5.4.0.exe" >> $GITHUB_ENV
           echo "NSIS_SCRIPT=qlcplus5Qt6.nsi" >> $GITHUB_ENV
 
       - name: Print ENV vars
@@ -267,7 +269,7 @@ jobs:
       - name: Build installation package
         shell: msys2 {0}
         run: |
-          cd sources/qlc
+          # cd sources/qlc
           ls -l
           cd /c/qlcplus
           ls -l
