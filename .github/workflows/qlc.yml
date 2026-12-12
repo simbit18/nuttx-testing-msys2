@@ -270,6 +270,7 @@ jobs:
           cd sources/qlc
           ls -l
           cd /c/qlcplus
+          ls -l
           echo 'Creating package...'
           makensis -X'SetCompressor /FINAL lzma' ${{env.NSIS_SCRIPT}}
           mv /c/qlcplus/${{env.OUTFILE}} /d/a/nuttx-testing-msys2/nuttx-testing-msys2/${{matrix.task}}-${{env.OUTFILE}}
