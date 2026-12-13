@@ -144,6 +144,7 @@ jobs:
             wget
             unzip
             zip
+            mingw-w64-clang-x86_64-7zip
             mingw-w64-clang-x86_64-clang
             mingw-w64-clang-x86_64-llvm-tools
             mingw-w64-clang-x86_64-tools
@@ -278,12 +279,12 @@ jobs:
           # makensis -X'SetCompressor /FINAL lzma' ${{env.NSIS_SCRIPT}}
           # mv /c/qlcplus/${{env.OUTFILE}} /d/a/nuttx-testing-msys2/nuttx-testing-msys2/${{matrix.task}}-${{env.OUTFILE}}
           zip -r ${{matrix.task}}-qlcplus.zip /c/qlcplus
-          # mv ${{matrix.task}}-qlcplus.zip /d/a/nuttx-testing-msys2/nuttx-testing-msys2/${{matrix.task}}-qlcplus.zip
+          7z a -t7z -mx=5 ${{matrix.task}}-qlcplus.7z /c/qlcplus
 
       - name: Store executable artifact
         uses: actions/upload-artifact@v7
         with:
-          name: QLC+-${{matrix.task}}-${{env.APPVERSION}}-${{env.BUILD_DATE}}-${{env.GIT_REV}}.zip
-          path: ${{matrix.task}}-qlcplus.zip
+          name: QLC+-${{matrix.task}}-${{env.APPVERSION}}-${{env.BUILD_DATE}}-${{env.GIT_REV}}.7z
+          path: ${{matrix.task}}-qlcplus.7z
           # name: QLC+-${{matrix.task}}-${{env.APPVERSION}}-${{env.BUILD_DATE}}-${{env.GIT_REV}}.exe
           # path: ${{matrix.task}}-${{env.OUTFILE}}
