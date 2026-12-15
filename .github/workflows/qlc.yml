@@ -131,7 +131,7 @@ jobs:
           target: 'desktop'
           arch: 'win64_llvm_mingw'
           dir: "${{ github.workspace }}/qt/"
-          modules: 'qt3d qtimageformats qtmultimedia qtserialport qtwebsockets'
+          modules: 'qt3d qtimageformats qtmultimedia qtserialport qtwebsockets qtvirtualkeyboard'
 
       - name: Update and install MSYS2 (64bit)
         uses: msys2/setup-msys2@v2
