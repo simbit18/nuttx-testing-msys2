@@ -40,7 +40,7 @@ jobs:
           REF="refs/heads/master"
           echo "Working with ref: $REF"
 
-      - name: Checkout nuttx repo
+      - name: Checkout qlc repo
         uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0  # v7.0.0
         with:
           repository: ${{ inputs.repo-qlc }}
@@ -278,8 +278,8 @@ jobs:
           echo 'Creating package...'
           # makensis -X'SetCompressor /FINAL lzma' ${{env.NSIS_SCRIPT}}
           # mv /c/qlcplus/${{env.OUTFILE}} /d/a/nuttx-testing-msys2/nuttx-testing-msys2/${{matrix.task}}-${{env.OUTFILE}}
-          zip -r ${{matrix.task}}-qlcplus.zip /c/qlcplus
-          7z a -t7z -mx=5 ${{matrix.task}}-qlcplus.7z /c/qlcplus
+          # zip -r ${{matrix.task}}-qlcplus.zip /c/qlcplus
+          7z a -t7z -mx=5 ${{matrix.task}}-qlcplus.7z /c/qlcplus/*
 
       - name: Store executable artifact
         uses: actions/upload-artifact@v7
