@@ -42,7 +42,7 @@ jobs:
      with:
       # Custom
       base_ref: simbit18-20240306
-      ref_name: simbit18-20240306
+      app_name: simbit18-20240306
       # New Board msys2
       # base_ref: simbit18-20241031
       # app_name: master
