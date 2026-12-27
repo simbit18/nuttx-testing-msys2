@@ -61,6 +61,7 @@ jobs:
             python-pip
             vim
             flex
+            bison
         
       - name: pip3 install
         run: |
